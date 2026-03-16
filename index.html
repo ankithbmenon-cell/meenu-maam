@@ -184,47 +184,49 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2rem;
-        }
-
-        .gift-box-container {
-            cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-        .gift-box-container:active {
-            transform: scale(0.98);
-        }
-
-        .box-and-lid {
+            gap: 1.5rem;
             position: relative;
-            width: 250px;
-            height: 230px;
-            margin: 20px auto;
+        }
+
+        .box-container {
+            position: relative;
+            width: 280px;
+            height: 260px;
+            margin: 10px auto;
+            cursor: pointer;
+        }
+
+        /* The box (static) */
+        .gift-box-static {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
         }
 
         .box-base {
-            width: 220px;
-            height: 150px;
+            width: 240px;
+            height: 160px;
             background: radial-gradient(circle at 30% 30%, #ff7bac, #c44f7c);
             border-radius: 30px 30px 20px 20px;
             position: absolute;
-            bottom: 0;
-            left: 15px;
+            bottom: 20px;
+            left: 20px;
             box-shadow: 0 15px 0 #a13d61, 0 20px 18px #cf91af;
             border: 5px solid #ffe5f0;
         }
 
         .box-lid {
-            width: 240px;
-            height: 70px;
+            width: 260px;
+            height: 75px;
             background: linear-gradient(145deg, #ffb0cf, #f27aa8);
             border-radius: 50px 50px 30px 30px;
             position: absolute;
-            top: 10px;
-            left: 5px;
+            top: 5px;
+            left: 10px;
             box-shadow: 0 10px 0 #b64373, 0 8px 12px #b44b77;
             border: 5px solid #ffe3f0;
-            z-index: 5;
+            z-index: 15;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -232,84 +234,110 @@
             color: #ffecf5;
             text-shadow: 2px 2px 0 #b33262;
         }
-        .ribbon {
+        .ribbon-vertical {
             position: absolute;
             width: 30px;
-            height: 200px;
+            height: 210px;
             background: #fdd0e4;
-            left: 110px;
-            top: -10px;
+            left: 125px;
+            top: -5px;
             border-radius: 30px;
             border: 3px solid white;
             box-shadow: 0 5px 0 #d68daf;
-            z-index: 6;
+            z-index: 20;
         }
-        .ribbon2 {
-            width: 200px;
+        .ribbon-horizontal {
+            width: 220px;
             height: 30px;
             background: #fdd0e4;
-            left: 25px;
-            top: 80px;
+            left: 30px;
+            top: 85px;
             border-radius: 30px;
             border: 3px solid white;
             box-shadow: 0 5px 0 #d68daf;
             position: absolute;
-            z-index: 6;
+            z-index: 20;
         }
 
-        /* flowers that pop (hidden until click) */
-        .flower-bouquet {
-            opacity: 0;
-            transition: opacity 0.2s ease;
-            margin-top: -30px;
+        /* Bouquet that SLOWLY emerges from box */
+        .emerging-bouquet {
+            position: absolute;
+            bottom: 140px;    /* starts hidden behind box */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 100%;
+            pointer-events: none;
+            z-index: 25;
+            opacity: 0;
+            transition: opacity 0.3s, bottom 3s cubic-bezier(0.15, 0.9, 0.25, 1);
         }
 
-        .flower-bouquet.show-flowers {
+        .emerging-bouquet.show-bouquet {
             opacity: 1;
+            bottom: 240px;    /* rises up slowly */
         }
 
-        .flowers-row {
+        .large-bouquet {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            filter: drop-shadow(0 15px 10px #d67aa8);
+        }
+
+        .flower-row {
             display: flex;
             justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 10px;
+            gap: 8px;
+            margin: -10px 0;
         }
 
-        .flower {
-            font-size: 4.2rem;
-            filter: drop-shadow(0 6px 3px #d690b0);
-            animation: gentleWave 3s infinite alternate;
+        .bloom {
+            font-size: 4.8rem;
+            line-height: 1;
+            animation: sway 4s infinite alternate ease-in-out;
+        }
+        .bloom1 { animation-delay: 0s; font-size: 5.5rem; }
+        .bloom2 { animation-delay: 0.4s; font-size: 5rem; }
+        .bloom3 { animation-delay: 0.8s; font-size: 6rem; }
+        .bloom4 { animation-delay: 1.2s; font-size: 5.2rem; }
+        .bloom5 { animation-delay: 0.2s; font-size: 5.8rem; }
+
+        /* extra greenery */
+        .greenery {
+            font-size: 3.5rem;
+            line-height: 0.8;
+            letter-spacing: 5px;
+            color: #5b8c5a;
+            text-shadow: 0 4px 3px #a3c9a3;
         }
 
-        .flower1 { animation-delay: 0s; }
-        .flower2 { animation-delay: 0.5s; }
-        .flower3 { animation-delay: 1s; }
-        .flower4 { animation-delay: 1.8s; }
-
-        .note-card {
+        .note-below {
             background: #fff9fb;
-            padding: 1.5rem 2.5rem;
+            padding: 1.2rem 2.2rem;
             border-radius: 200px 200px 80px 80px;
             font-size: 2rem;
             font-family: 'Brush Script MT', cursive, 'Comic Sans MS';
             color: #a13567;
-            box-shadow: 0 15px 0 #e2a6c2, 0 10px 30px #fec7dd;
+            box-shadow: 0 12px 0 #e2a6c2, 0 8px 25px #fec7dd;
             border: 5px dashed #ffacc7;
             margin-top: 20px;
-            line-height: 1.3;
-            word-break: break-word;
-            max-width: 90%;
+            line-height: 1.2;
             background: #fff0f7;
             transform: rotate(-1deg);
+            max-width: 90%;
+            opacity: 0;
+            transition: opacity 0.5s ease 1s; /* note fades in after bouquet rises */
+        }
+
+        .note-below.show-note {
+            opacity: 1;
         }
 
         .back-button {
-            margin-top: 40px;
+            margin-top: 30px;
             background: #ffd2e2;
             border: none;
             padding: 0.8rem 2.8rem;
@@ -333,25 +361,15 @@
             100% { transform: translateY(0px) rotate(0deg); }
         }
 
-        @keyframes gentleWave {
+        @keyframes sway {
             0% { transform: rotate(-5deg) translateY(0); }
-            100% { transform: rotate(8deg) translateY(-10px); }
+            100% { transform: rotate(8deg) translateY(-8px); }
         }
 
         /* show/hide pages */
-        .page-start.active-page {
-            display: block;
-        }
-        .page-cat.active-page {
-            display: flex;
-        }
-        .page-gift.active-page {
-            display: block;
-        }
-
-        .hidden {
-            display: none;
-        }
+        .page-start, .page-cat, .page-gift { display: none; }
+        .active-page { display: block !important; }
+        #pageCat.active-page { display: flex; }
 
         footer {
             margin-top: 30px;
@@ -387,33 +405,23 @@
 
         <!-- page 2: sad cat (hidden initially) -->
         <div id="pageCat" class="page-cat cat-cry-box">
-            <!-- crying cartoon cat SVG looking down with sad eyes -->
             <svg viewBox="0 0 200 200" width="280" height="280">
                 <circle cx="100" cy="90" r="55" fill="#c09b7b" stroke="#79553b" stroke-width="4"/>
-                <!-- ears -->
                 <polygon points="60,45 45,15 75,30" fill="#a57a5a" stroke="#79553b" stroke-width="3"/>
                 <polygon points="140,45 155,15 125,30" fill="#a57a5a" stroke="#79553b" stroke-width="3"/>
-                <!-- inner ears -->
                 <polygon points="60,45 52,27 68,35" fill="#ddb08c" stroke="none"/>
                 <polygon points="140,45 148,27 132,35" fill="#ddb08c" stroke="none"/>
-                <!-- eyes looking down (pupils at bottom) -->
                 <ellipse cx="70" cy="95" rx="12" ry="15" fill="white" stroke="#3f2d1e" stroke-width="3"/>
                 <ellipse cx="130" cy="95" rx="12" ry="15" fill="white" stroke="#3f2d1e" stroke-width="3"/>
-                <!-- pupils (downward gaze) -->
                 <circle cx="70" cy="105" r="6" fill="#1f140e"/>
                 <circle cx="130" cy="105" r="6" fill="#1f140e"/>
-                <!-- tear lines -->
                 <line x1="78" y1="115" x2="84" y2="135" stroke="#4f96ff" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
                 <line x1="122" y1="115" x2="116" y2="135" stroke="#4f96ff" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
-                <!-- tear drops -->
                 <circle cx="84" cy="138" r="5" fill="#a0c4ff" opacity="0.8"/>
                 <circle cx="116" cy="138" r="5" fill="#a0c4ff" opacity="0.8"/>
-                <!-- sad mouth upside down -->
                 <path d="M70 135 Q100 115, 130 135" stroke="#3f2d1e" stroke-width="5" fill="none" stroke-linecap="round"/>
-                <!-- blush -->
                 <circle cx="45" cy="105" r="8" fill="#ffa5b0" opacity="0.5"/>
                 <circle cx="155" cy="105" r="8" fill="#ffa5b0" opacity="0.5"/>
-                <!-- whiskers droopy -->
                 <line x1="30" y1="100" x2="5" y2="110" stroke="#5f4d3e" stroke-width="2" opacity="0.7"/>
                 <line x1="30" y1="115" x2="5" y2="120" stroke="#5f4d3e" stroke-width="2" opacity="0.7"/>
                 <line x1="170" y1="100" x2="195" y2="110" stroke="#5f4d3e" stroke-width="2" opacity="0.7"/>
@@ -423,30 +431,40 @@
             <button class="back-button" id="backFromCat">🔙 try again</button>
         </div>
 
-        <!-- page 3: gift box & flowers -->
+        <!-- page 3: gift box with emerging bouquet -->
         <div id="pageGift" class="page-gift">
             <div class="gift-wrapper">
-                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">✨ open it, maam ✨</h1>
-                <!-- clickable gift box -->
-                <div class="gift-box-container" id="giftBox">
-                    <div class="box-and-lid">
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.2rem;">✨ tap the box, maam ✨</h1>
+                
+                <!-- box container with absolute positioning for emerging bouquet -->
+                <div class="box-container" id="giftBox">
+                    <!-- the actual gift box (static) -->
+                    <div class="gift-box-static">
                         <div class="box-base"></div>
                         <div class="box-lid">🎀</div>
-                        <div class="ribbon"></div>
-                        <div class="ribbon2"></div>
+                        <div class="ribbon-vertical"></div>
+                        <div class="ribbon-horizontal"></div>
                     </div>
-                </div>
 
-                <!-- hidden bouquet that appears after clicking box -->
-                <div id="bouquetContainer" class="flower-bouquet">
-                    <div class="flowers-row">
-                        <span class="flower flower1">🌹</span>
-                        <span class="flower flower2">🌷</span>
-                        <span class="flower flower3">🌸</span>
-                        <span class="flower flower4">💐</span>
-                        <span class="flower flower1">🌺</span>
+                    <!-- bouquet that will slowly rise from the box -->
+                    <div id="bouquetRise" class="emerging-bouquet">
+                        <div class="large-bouquet">
+                            <div class="flower-row">
+                                <span class="bloom bloom1">🌹</span>
+                                <span class="bloom bloom2">🌷</span>
+                                <span class="bloom bloom3">🌸</span>
+                            </div>
+                            <div class="flower-row">
+                                <span class="bloom bloom4">🌺</span>
+                                <span class="bloom bloom5">💐</span>
+                                <span class="bloom bloom1">🌻</span>
+                            </div>
+                            <div class="greenery">🌿 🌱 🌿</div>
+                        </div>
                     </div>
-                    <div class="note-card">
+
+                    <!-- note that appears after bouquet rises (initially hidden) -->
+                    <div id="giftNote" class="note-below">
                         for youuuuuuuuu my maaammmmm 💌
                     </div>
                 </div>
@@ -458,20 +476,18 @@
 
     <script>
         (function() {
-            // get pages
             const pageStart = document.getElementById('pageStart');
             const pageCat = document.getElementById('pageCat');
             const pageGift = document.getElementById('pageGift');
 
-            // buttons
             const yesBtn = document.getElementById('yesBtn');
             const noBtn = document.getElementById('noBtn');
             const backFromCat = document.getElementById('backFromCat');
             const backFromGift = document.getElementById('backFromGift');
             const giftBox = document.getElementById('giftBox');
-            const bouquet = document.getElementById('bouquetContainer');
+            const bouquet = document.getElementById('bouquetRise');
+            const note = document.getElementById('giftNote');
 
-            // helper to switch active page
             function showPage(activePage) {
                 pageStart.classList.remove('active-page');
                 pageCat.classList.remove('active-page');
@@ -479,54 +495,57 @@
                 activePage.classList.add('active-page');
             }
 
-            // no button -> sad cat page
             noBtn.addEventListener('click', function() {
                 showPage(pageCat);
             });
 
-            // yes button -> gift page, but ensure bouquet is hidden initially
             yesBtn.addEventListener('click', function() {
-                // reset: hide bouquet if visible
-                bouquet.classList.remove('show-flowers');
+                // Reset: hide bouquet and note
+                if (bouquet) bouquet.classList.remove('show-bouquet');
+                if (note) note.classList.remove('show-note');
                 showPage(pageGift);
             });
 
-            // back from cat
             backFromCat.addEventListener('click', function() {
                 showPage(pageStart);
             });
 
-            // back from gift
             backFromGift.addEventListener('click', function() {
-                // also hide the flowers when going back
-                bouquet.classList.remove('show-flowers');
+                // hide bouquet and note when going back
+                bouquet.classList.remove('show-bouquet');
+                note.classList.remove('show-note');
                 showPage(pageStart);
             });
 
-            // gift box click: reveal bouquet with pop effect
-            giftBox.addEventListener('click', function() {
-                bouquet.classList.add('show-flowers');
-                // little bounce for box (fun)
-                giftBox.style.transform = 'scale(0.95)';
-                setTimeout(() => giftBox.style.transform = 'scale(1)', 100);
-            });
-
-            // optional: also hide bouquet if we re-enter yes page (already in yesBtn reset)
-            // ensure that if we are on gift page and go back and then yes again, bouquet hidden (yesBtn reset)
-            // also if manually revisit by back button no issue.
+            // Gift box click: slowly emerge bouquet, then show note
+            if (giftBox) {
+                giftBox.addEventListener('click', function() {
+                    // First make bouquet rise (slow transition)
+                    bouquet.classList.add('show-bouquet');
+                    
+                    // After bouquet has risen (3s), fade in the note
+                    setTimeout(() => {
+                        note.classList.add('show-note');
+                    }, 500); // note appears shortly after bouquet starts rising, but you can adjust
+                    
+                    // little bounce feedback
+                    giftBox.style.transform = 'scale(0.98)';
+                    setTimeout(() => giftBox.style.transform = 'scale(1)', 150);
+                });
+            }
         })();
     </script>
 
-    <!-- ensure pages are hidden by default if css not loaded? but they have .active-page only first shows -->
     <style>
         .page-start, .page-cat, .page-gift { display: none; }
         .active-page { display: block !important; }
-        #pageGift.active-page { display: block; }
         #pageCat.active-page { display: flex; }
-        .flower-bouquet { opacity: 0; transition: opacity 0.3s ease; }
-        .flower-bouquet.show-flowers { opacity: 1; }
+        .emerging-bouquet { opacity: 0; bottom: 140px; }
+        .emerging-bouquet.show-bouquet { opacity: 1; bottom: 280px; } /* rises slowly */
+        .note-below { opacity: 0; transition: opacity 0.8s ease; }
+        .note-below.show-note { opacity: 1; }
     </style>
-    <!-- extra hearts line for good measure -->
+    <!-- extra love -->
     <div style="position: fixed; bottom: 5px; right: 10px; opacity: 0.3; font-size: 2rem;">🌹❤️🌹</div>
 </body>
 </html>
